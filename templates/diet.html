@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Diet Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+
+body{
+font-family:Arial;
+background:#1c2833;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+.container{
+width:700px;
+margin:auto;
+background:rgba(255,255,255,0.08);
+padding:30px;
+border-radius:10px;
+}
+
+input,select{
+padding:8px;
+margin:6px;
+}
+
+button{
+padding:10px 20px;
+background:#00c9ff;
+border:none;
+cursor:pointer;
+}
+
+ul{
+text-align:left;
+}
+
+.section{
+margin-top:25px;
+padding-top:10px;
+border-top:1px solid rgba(255,255,255,0.2);
+}
+
+.sub{
+color:#b8e6ff;
+font-weight:bold;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Smart Diet Planner</h2>
+
+<form method="POST">
+
+<input type="number" name="weight" placeholder="Weight (kg)" required>
+<input type="number" name="height" placeholder="Height (cm)" required>
+<input type="number" name="age" placeholder="Age" required>
+
+<br>
+
+<select name="goal">
+
+<option value="loss">Weight Loss</option>
+<option value="maintain">Maintain Weight</option>
+<option value="gain">Weight Gain</option>
+
+</select>
+
+<select name="diet_type">
+
+<option value="veg">Vegetarian</option>
+<option value="nonveg">Non Vegetarian</option>
+
+</select>
+
+<select name="supplement">
+
+<option value="none">No Supplements</option>
+<option value="protein">Protein Supplement</option>
+<option value="creatine">Creatine</option>
+<option value="both">Protein + Creatine</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">Generate Diet Plan</button>
+
+</form>
+
+{% if result %}
+
+<hr>
+
+<h3>Daily Calories: {{ result.calories }} kcal</h3>
+
+<div class="section">
+
+<h3>Macronutrients</h3>
+
+<p>Protein: {{ result.protein }} g</p>
+<p>Carbohydrates: {{ result.carbs }} g</p>
+<p>Fats: {{ result.fats }} g</p>
+
+</div>
+
+<div class="section">
+
+<h3>Water Intake</h3>
+
+<p>{{ result.water }} Liters / day</p>
+
+</div>
+
+<div class="section">
+
+<h3>Meal Distribution</h3>
+
+<p>Breakfast: {{ result.breakfast }} kcal</p>
+<p>Lunch: {{ result.lunch }} kcal</p>
+<p>Dinner: {{ result.dinner }} kcal</p>
+<p>Snacks: {{ result.snacks }} kcal</p>
+
+</div>
+
+<div class="section">
+
+<h3>Meal Plans</h3>
+
+<!-- Breakfast -->
+
+<h4>Breakfast Options</h4>
+<ul>
+{% for m in result.meals.breakfast %}
+<li>{{ m }}</li>
+{% endfor %}
+</ul>
+
+<p class="sub">General Breakfast Alternatives</p>
+<ul>
+{% for g in result.general.breakfast %}
+<li>{{ g }}</li>
+{% endfor %}
+</ul>
+
+
+<!-- Lunch -->
+
+<h4>Lunch Options</h4>
+<ul>
+{% for m in result.meals.lunch %}
+<li>{{ m }}</li>
+{% endfor %}
+</ul>
+
+<p class="sub">General Lunch Alternatives</p>
+<ul>
+{% for g in result.general.lunch %}
+<li>{{ g }}</li>
+{% endfor %}
+</ul>
+
+
+<!-- Dinner -->
+
+<h4>Dinner Options</h4>
+<ul>
+{% for m in result.meals.dinner %}
+<li>{{ m }}</li>
+{% endfor %}
+</ul>
+
+<p class="sub">General Dinner Alternatives</p>
+<ul>
+{% for g in result.general.dinner %}
+<li>{{ g }}</li>
+{% endfor %}
+</ul>
+
+
+<!-- Snacks -->
+
+<h4>Snack Options</h4>
+<ul>
+{% for m in result.meals.snacks %}
+<li>{{ m }}</li>
+{% endfor %}
+</ul>
+
+<p class="sub">General Snack Alternatives</p>
+<ul>
+{% for g in result.general.snacks %}
+<li>{{ g }}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+<div class="section">
+
+<h3>Supplement Advice</h3>
+
+<ul>
+{% for s in result.supplements %}
+<li>{{ s }}</li>
+{% endfor %}
+</ul>
+
+</div>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

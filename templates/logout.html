@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Logout</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+
+body{
+font-family:Arial;
+text-align:center;
+margin-top:120px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>You have been logged out successfully</h2>
+
+<br>
+
+<a href="/login">
+<button>Login Again</button>
+</a>
+
+<br><br>
+
+<a href="/">
+<button>Go to Home</button>
+</a>
+
+</body>
+
+</html>

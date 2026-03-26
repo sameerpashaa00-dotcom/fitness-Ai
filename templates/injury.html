@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>AI Muscle Injury Analyzer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+
+/* page styling */
+
+body{
+font-family:Arial;
+background:#0f2027;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+/* container */
+
+.container{
+width:600px;
+margin:auto;
+background:rgba(255,255,255,0.08);
+padding:30px;
+border-radius:12px;
+}
+
+/* inputs */
+
+input,select{
+padding:8px;
+margin:6px;
+border-radius:5px;
+border:none;
+}
+
+button{
+padding:10px 20px;
+background:#00c9ff;
+border:none;
+cursor:pointer;
+}
+
+/* -------- Risk scale -------- */
+
+.scaleContainer{
+width:100%;
+margin-top:20px;
+}
+
+.scaleLabels{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+margin-bottom:6px;
+}
+
+.low{
+color:#3fa9f5;
+}
+
+.medium{
+color:#00b894;
+}
+
+.high{
+color:#ff7675;
+}
+
+.scaleBar{
+position:relative;
+height:14px;
+background:#ddd;
+border-radius:7px;
+overflow:hidden;
+}
+
+/* colored zones */
+
+.lowZone{
+position:absolute;
+height:100%;
+width:33%;
+background:#3fa9f5;
+}
+
+.midZone{
+position:absolute;
+height:100%;
+width:34%;
+left:33%;
+background:#00b894;
+}
+
+.highZone{
+position:absolute;
+height:100%;
+width:33%;
+left:67%;
+background:#ff7675;
+}
+
+/* marker */
+
+.marker{
+position:absolute;
+top:-5px;
+width:16px;
+height:16px;
+background:black;
+border-radius:50%;
+transform:translateX(-50%);
+}
+
+ul{
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>AI Muscle Injury Prediction</h2>
+
+<form method="POST">
+
+<select name="body_part" required>
+
+<option value="">Select Body Area</option>
+<option value="Shoulder">Shoulder</option>
+<option value="Knee">Knee</option>
+<option value="Hamstring">Hamstring</option>
+<option value="Lower Back">Lower Back</option>
+<option value="Ankle">Ankle</option>
+<option value="Calf">Calf</option>
+
+</select>
+
+<br>
+
+<input type="number" name="pain" placeholder="Pain (0-3)" required>
+<input type="number" name="swelling" placeholder="Swelling (0-3)" required>
+<input type="number" name="fatigue" placeholder="Fatigue (0-3)" required>
+<input type="number" name="movement" placeholder="Movement Restriction (0-3)" required>
+
+<br><br>
+
+<button type="submit">Analyze Injury</button>
+
+</form>
+
+
+{% if result %}
+
+<hr>
+
+<h3>Body Area: {{ result.body_part }}</h3>
+
+<h3>Predicted Injury: {{ result.injury }}</h3>
+
+<p><b>Severity:</b> {{ result.severity }}</p>
+
+<p><b>Recovery Time:</b> {{ result.recovery }}</p>
+
+<p><b>Prediction Confidence:</b> {{ result.confidence }}%</p>
+
+<p><b>Risk Score:</b> {{ result.risk_score }}/100 ({{ result.risk_level }})</p>
+
+
+<h4>Injury Risk Level</h4>
+
+<div class="scaleContainer">
+
+<div class="scaleLabels">
+
+<span class="low">Low</span>
+<span class="medium">Moderate</span>
+<span class="high">High</span>
+
+</div>
+
+<div class="scaleBar">
+
+<div class="lowZone"></div>
+<div class="midZone"></div>
+<div class="highZone"></div>
+
+<div class="marker" style="left:{{ result.risk_score }}%"></div>
+
+</div>
+
+</div>
+
+
+<h4>Immediate First Aid</h4>
+
+<ul>
+{% for tip in result.advice %}
+<li>{{ tip }}</li>
+{% endfor %}
+</ul>
+
+
+<h4>Activities To Avoid</h4>
+
+<ul>
+{% for tip in result.avoid %}
+<li>{{ tip }}</li>
+{% endfor %}
+</ul>
+
+
+<h4>Prevention Tips</h4>
+
+<ul>
+{% for tip in result.prevention %}
+<li>{{ tip }}</li>
+{% endfor %}
+</ul>
+
+
+<h4>Recovery Exercises</h4>
+
+<ul>
+{% for ex in result.exercises %}
+<li>{{ ex }}</li>
+{% endfor %}
+</ul>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

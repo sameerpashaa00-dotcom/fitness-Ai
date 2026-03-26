@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Smart Calorie Recommendation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<style>
+
+/* -------- Page Background -------- */
+
+body{
+margin:0;
+height:100vh;
+font-family:Arial, sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+overflow:hidden;
+
+/* Animated gradient background */
+
+background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #00c9ff);
+background-size:400% 400%;
+animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+
+/* -------- Glass Card -------- */
+
+.container{
+
+background:rgba(0,0,0,0.55);
+padding:45px;
+border-radius:20px;
+backdrop-filter: blur(12px);
+box-shadow:0 10px 35px rgba(0,0,0,0.7);
+text-align:center;
+width:520px;
+
+animation: floatBox 3s ease-in-out infinite alternate;
+}
+
+@keyframes floatBox{
+0%{transform:translateY(0px);}
+100%{transform:translateY(-8px);}
+}
+
+
+/* -------- Inputs -------- */
+
+input, select{
+padding:10px;
+margin:8px;
+border:none;
+border-radius:6px;
+width:180px;
+}
+
+
+/* -------- Button -------- */
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:6px;
+background:#00c9ff;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.07);
+background:#00b4e6;
+}
+
+
+/* -------- Scale Bar -------- */
+
+.scaleContainer{
+width:100%;
+margin-top:20px;
+}
+
+.labels{
+display:flex;
+justify-content:space-between;
+font-weight:bold;
+}
+
+.low{
+color:#3fa9f5;
+}
+
+.standard{
+color:#00b894;
+}
+
+.high{
+color:#ff7675;
+}
+
+.scaleBar{
+position:relative;
+height:14px;
+background:#ddd;
+border-radius:7px;
+margin-top:8px;
+overflow:hidden;
+}
+
+.lowZone{
+position:absolute;
+height:100%;
+width:33%;
+background:#3fa9f5;
+}
+
+.standardZone{
+position:absolute;
+height:100%;
+width:34%;
+left:33%;
+background:#00b894;
+}
+
+.highZone{
+position:absolute;
+height:100%;
+width:33%;
+left:67%;
+background:#ff7675;
+}
+
+.marker{
+position:absolute;
+top:-5px;
+transform:translateX(-50%);
+width:16px;
+height:16px;
+background:black;
+border-radius:50%;
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+<div class="container">
+
+<h2>Smart Calorie Calculator</h2>
+
+<form method="POST">
+
+<input type="number" name="weight" placeholder="Weight (kg)" required>
+
+<input type="number" name="height" placeholder="Height (cm)" required>
+
+<br>
+
+<input type="number" name="age" placeholder="Age" required>
+
+<br>
+
+<select name="goal">
+
+<option value="maintain">Maintain Weight</option>
+<option value="loss">Weight Loss</option>
+<option value="gain">Weight Gain</option>
+
+</select>
+
+<br><br>
+
+<button type="submit">Analyze Calories</button>
+
+</form>
+
+
+{% if result %}
+
+<h3>BMI: {{ result.bmi }}</h3>
+
+<div class="scaleContainer">
+
+<div class="labels">
+
+<span class="low">Low</span>
+<span class="standard">Standard</span>
+<span class="high">High</span>
+
+</div>
+
+<div class="scaleBar">
+
+<div class="lowZone"></div>
+<div class="standardZone"></div>
+<div class="highZone"></div>
+
+<div class="marker" style="left:{{ result.pos }}%"></div>
+
+</div>
+
+</div>
+
+<h3>BMI: {{ result.bmi }} ({{ result.category }})</h3>
+
+<div style="width:100%;margin-top:20px">
+
+<div style="display:flex;font-weight:bold;justify-content:space-between">
+
+<span style="color:#3fa9f5">Underweight</span>
+<span style="color:#00b894">Normal</span>
+<span style="color:#f1c40f">Overweight</span>
+<span style="color:#e74c3c">Obese</span>
+
+</div>
+
+<div style="
+position:relative;
+height:14px;
+background:#ddd;
+border-radius:7px;
+margin-top:6px;
+overflow:hidden;
+">
+
+<div style="position:absolute;height:100%;width:25%;background:#3fa9f5"></div>
+
+<div style="position:absolute;height:100%;width:25%;left:25%;background:#00b894"></div>
+
+<div style="position:absolute;height:100%;width:25%;left:50%;background:#f1c40f"></div>
+
+<div style="position:absolute;height:100%;width:25%;left:75%;background:#e74c3c"></div>
+
+<div style="
+position:absolute;
+top:-5px;
+left:{{ result.bmi_pos }}%;
+transform:translateX(-50%);
+width:16px;
+height:16px;
+background:black;
+border-radius:50%;
+"></div>
+
+</div>
+
+</div>
+
+<p style="margin-top:15px;font-size:18px">
+
+Recommended Calories:  
+<b>{{ result.target }} kcal</b>
+
+</p>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>
